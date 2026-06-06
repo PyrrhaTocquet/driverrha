@@ -1,0 +1,8 @@
+{
+    "ICD": {
+        "api_version": "1.0.0",
+        "library_arch": "64",
+        "library_path": "/home/atilea/.config/vulkan/icd.d/vulkan_driverrha.so"
+    },
+    "file_format_version": "1.0.1"
+}
