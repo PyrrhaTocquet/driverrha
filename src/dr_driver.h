@@ -27,6 +27,27 @@ struct dr_queue
     VK_LOADER_DATA smth;
 };
 
+struct dr_shader_module
+{
+    size_t code_size;
+    const uint32_t *pCode;
+};
+
+struct dr_pipeline_layout
+{
+    uint32_t emptyForNow;
+};
+
+struct dr_render_pass
+{
+    uint32_t emptyForNow;
+};
+
+struct dr_graphics_pipeline
+{
+    uint32_t emptyForNow;
+};
+
 VKAPI_ATTR static inline VkResult VKAPI_CALL
 dr_emptyVkFunction()
 {

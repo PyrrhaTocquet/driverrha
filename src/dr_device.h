@@ -3,6 +3,11 @@
 
 #include <vulkan/vulkan_core.h>
 
+#include "dr_shader_module.h"
+#include "dr_pipeline_layout.h"
+#include "dr_render_pass.h"
+#include "dr_graphics_pipeline.h"
+
 VKAPI_ATTR void VKAPI_CALL
 dr_vkGetDeviceQueue(    VkDevice device,
                         uint32_t queueFamilyIndex,

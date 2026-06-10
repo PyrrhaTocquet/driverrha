@@ -1,4 +1,7 @@
+#include "dr_render_pass.h"
+#include "dr_shader_module.h"
 #include <dr_device.h>
+#include <string.h>
 
 
 VKAPI_ATTR void VKAPI_CALL
@@ -51,6 +54,22 @@ dr_vkGetDeviceProcAddr(
         return (PFN_vkVoidFunction)dr_vkDestroyDevice;
     if (strcmp(pName, "vkGetDeviceQueue") == 0)
         return (PFN_vkVoidFunction)dr_vkGetDeviceQueue;
-
+    if (strcmp(pName, "vkCreateShaderModule") == 0)
+        return (PFN_vkVoidFunction)dr_vkCreateShaderModule;
+    if (strcmp(pName, "vkDestroyShaderModule") == 0)
+        return (PFN_vkVoidFunction)dr_vkDestroyShaderModule;
+    if (strcmp(pName, "vkCreatePipelineLayout") == 0)
+        return (PFN_vkVoidFunction)dr_vkCreatePipelineLayout;
+    if (strcmp(pName, "vkDestroyPipelineLayout") == 0)
+        return (PFN_vkVoidFunction)dr_vkDestroyPipelineLayout;
+    if (strcmp(pName, "vkCreateRenderPass") == 0)
+        return (PFN_vkVoidFunction)dr_vkCreateRenderPass;
+    if (strcmp(pName, "vkDestroyRenderPass") == 0)
+        return (PFN_vkVoidFunction)dr_vkDestroyRenderPass;
+    if (strcmp(pName, "vkCreateGraphicsPipelines") == 0)
+        return (PFN_vkVoidFunction)dr_vkCreateGraphicsPipelines;
+    if (strcmp(pName, "vkDestroyPipeline") == 0)
+        return (PFN_vkVoidFunction)dr_vkDestroyPipeline;
+    
     return (PFN_vkVoidFunction)dr_emptyVkFunction; 
 }
