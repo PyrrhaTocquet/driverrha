@@ -13,7 +13,10 @@ dr_vkCreateShaderModule(   VkDevice device,
     struct dr_shader_module *shader_module = malloc(sizeof(struct dr_shader_module));
 
     shader_module->code_size = pCreateInfo->codeSize;
-    shader_module->pCode = pCreateInfo->pCode;
+    shader_module->spvCode = pCreateInfo->pCode;
+
+    shader_module->amdCode = malloc(138);
+
     *pShaderModule = (VkShaderModule)shader_module;
 
     return VK_SUCCESS;
@@ -26,6 +29,10 @@ dr_vkDestroyShaderModule(   VkDevice device,
                             const VkAllocationCallbacks *pAllocator)
 {
     fprintf(stderr, "DR: vkDestroyShaderModule()\n");
-    free((struct dr_shader_module*)shaderModule);
+
+    struct dr_shader_module *shader_module = (struct dr_shader_module*)shaderModule;
+
+    free(shader_module->amdCode);
+    free(shader_module);
 }                            
                             

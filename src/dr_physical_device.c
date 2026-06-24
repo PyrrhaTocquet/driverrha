@@ -1,6 +1,10 @@
 #include <dr_physical_device.h>
 
 #include <dr_driver.h>
+#include <libdrm/amdgpu_drm.h>
+#include <stdint.h>
+#include <string.h>
+#include <vulkan/vulkan_core.h>
 
 VKAPI_ATTR void VKAPI_CALL
 dr_vkGetPhysicalDeviceFeatures(VkPhysicalDevice physicalDevice,
@@ -42,11 +46,42 @@ dr_vkGetPhysicalDeviceMemoryProperties( VkPhysicalDevice physicalDevice,
 {
     fprintf(stderr, "DR: vkGetPhysicalDeviceMemoryProperties()\n");
 
+    struct dr_physical_device *physical_device = (void*)physicalDevice;
+
+    uint32_t heap_vram = AMDGPU_GEM_DOMAIN_VRAM;
+    uint32_t flags_vram = 0;
+    struct amdgpu_heap_info info_vram = {0}; 
+    int ret_vram = amdgpu_query_heap_info(physical_device->instance->amdgpu_dev, heap_vram, flags_vram, &info_vram);
+    
+    if (ret_vram < 0)
+    {
+        fprintf(stderr, "Failed: %s (errno=%d, fd=%d)\n",
+            strerror(errno), errno, physical_device->instance->fd);
+    }
+
     pMemoryProperties->memoryTypeCount = 1;
-    pMemoryProperties->memoryTypes[0] = (VkMemoryType){VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT, 0};
+    pMemoryProperties->memoryTypes[0] = (VkMemoryType){0, 0};
     pMemoryProperties->memoryHeapCount = 1;
-    pMemoryProperties->memoryHeaps[0] = (VkMemoryHeap){.size = 8 * 1000000u, .flags = VK_MEMORY_HEAP_DEVICE_LOCAL_BIT};
-}                                        
+    pMemoryProperties->memoryHeaps[0] = (VkMemoryHeap){.size = info_vram.heap_size, .flags = VK_MEMORY_HEAP_DEVICE_LOCAL_BIT};
+
+    fprintf(stderr, "Used VRAM: %ld)\n", info_vram.heap_usage); 
+
+    /*
+    uint32_t heap_cpu = AMDGPU_GEM_DOMAIN_GTT;
+    uint32_t flags_cpu = AMDGPU_GEM_CREATE_CPU_ACCESS_REQUIRED;
+    struct amdgpu_heap_info info_cpu_visible = {0}; 
+    int ret_cpu = amdgpu_query_heap_info(physical_device->instance->amdgpu_dev, heap_cpu, flags_cpu, &info_cpu_visible);
+    if (ret_cpu < 0)
+    {
+        fprintf(stderr, "Failed: %s (errno=%d, fd=%d)\n",
+            strerror(errno), errno, physical_device->instance->fd);
+    }
+
+    pMemoryProperties->memoryTypes[1] = (VkMemoryType){VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, 1};
+    pMemoryProperties->memoryHeaps[1] = (VkMemoryHeap){.size = info_cpu_visible.heap_size, .flags = 0};
+    */
+}                              
+
 
 // Queues
 VKAPI_ATTR void VKAPI_CALL

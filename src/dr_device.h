@@ -7,6 +7,8 @@
 #include "dr_pipeline_layout.h"
 #include "dr_render_pass.h"
 #include "dr_graphics_pipeline.h"
+#include "dr_framebuffer.h"
+#include "dr_image.h"
 
 VKAPI_ATTR void VKAPI_CALL
 dr_vkGetDeviceQueue(    VkDevice device,

@@ -1,3 +1,6 @@
+#include "dr_driver.h"
+#include "dr_framebuffer.h"
+#include "dr_image.h"
 #include "dr_render_pass.h"
 #include "dr_shader_module.h"
 #include <dr_device.h>
@@ -28,6 +31,10 @@ dr_vkCreateDevice(  VkPhysicalDevice physicalDevice,
 
     struct dr_device *device = malloc(sizeof(struct dr_device));
     set_loader_magic_value(device);
+    
+    device->physical_device = (struct dr_physical_device*)physicalDevice;
+    device->amdgpu_dev = &device->physical_device->instance->amdgpu_dev;
+
     *pDevice = (VkDevice)device;
 
     return VK_SUCCESS;
@@ -70,6 +77,22 @@ dr_vkGetDeviceProcAddr(
         return (PFN_vkVoidFunction)dr_vkCreateGraphicsPipelines;
     if (strcmp(pName, "vkDestroyPipeline") == 0)
         return (PFN_vkVoidFunction)dr_vkDestroyPipeline;
-    
+    if (strcmp(pName, "vkCreateImage") == 0)
+        return (PFN_vkVoidFunction)dr_vkCreateImage;
+    if (strcmp(pName, "vkDestroyImage") == 0)
+        return (PFN_vkVoidFunction)dr_vkDestroyImage;
+    if (strcmp(pName, "vkCreateImageView") == 0)
+        return (PFN_vkVoidFunction)dr_vkCreateImageView;
+    if (strcmp(pName, "vkDestroyImageView") == 0)
+        return (PFN_vkVoidFunction)dr_vkDestroyImageView;
+    if (strcmp(pName, "vkCreateFramebuffer") == 0)
+        return (PFN_vkVoidFunction)dr_vkCreateFramebuffer;
+    if (strcmp(pName, "vkDestroyFramebuffer") == 0)
+        return (PFN_vkVoidFunction)dr_vkDestroyFramebuffer;
+    if (strcmp(pName, "vkGetImageMemoryRequirements") == 0)
+        return (PFN_vkVoidFunction)dr_vkGetImageMemoryRequirements;
+    if (strcmp(pName, "vkBindImageMemory") == 0)
+        return (PFN_vkVoidFunction)dr_vkBindImageMemory;
+
     return (PFN_vkVoidFunction)dr_emptyVkFunction; 
 }
